@@ -1,0 +1,39 @@
+[project]
+name = "alphagent"
+version = "0.1.0"
+description = "业务驱动型AI Agent自动化生成平台 - 共创对话模块"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.23.0",
+    "openai>=1.0.0",
+    "pydantic>=2.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+alphagent = "alphagent.cli.main:main"
+alphagent-server = "alphagent.api.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["alphagent*"]
+
+[tool.setuptools.package-data]
+alphagent = ["prompts/*.md", "config/*.yaml", "web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

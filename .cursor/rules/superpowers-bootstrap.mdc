@@ -1,0 +1,52 @@
+---
+description: Superpowers 规格驱动开发 - 强制在任务前调用相关 skill
+alwaysApply: true
+---
+
+# Superpowers 工作流（用户级插件）
+
+Superpowers 通过 Cursor 用户级插件安装（`/add-plugin superpowers`），**不在本仓库 vendoring 源码**。本规则只定义 VibeFlow 项目的工作流映射。
+
+Skills 由插件自动注册，**无需**也**不应**通过 `/` 斜杠命令手动唤出——Agent 会在合适场景自动 Read 对应 skill，或用自然语言触发（如 `use the writing-plans skill`）。
+
+## 强制规则
+
+**在回复或执行任何非平凡任务之前**，必须先检查并调用相关 skill：
+
+1. 若存在适用 skill → **必须先 Read 该 skill 的 SKILL.md，再行动**
+2. 宣布：`Using [skill-name] to [purpose]`
+3. 新建功能 / 大改 → 从 `using-superpowers` 开始，然后 `brainstorming`
+4. 写代码前 → `writing-plans` + `test-driven-development`
+5. 修 Bug → `systematic-debugging`
+6. 声称完成前 → `verification-before-completion`
+
+## Skill 来源
+
+Superpowers skills 由 Cursor 插件系统提供（用户级安装），通过 Agent 的 Skill 工具或自然语言触发：
+
+| 场景 | Skill |
+|------|-------|
+| 会话开始 / 不确定用哪个 | `using-superpowers` |
+| 需求澄清、方案设计 | `brainstorming` |
+| 实现计划 | `writing-plans` |
+| 隔离分支开发 | `using-git-worktrees` |
+| 按计划执行 | `subagent-driven-development` 或 `executing-plans` |
+| 实现时 TDD | `test-driven-development` |
+| 代码审查 | `requesting-code-review` |
+| 分支收尾 | `finishing-a-development-branch` |
+| 完成前验证 | `verification-before-completion` |
+| 调试 | `systematic-debugging` |
+
+## VibeFlow 模块映射
+
+- **alphagent 新功能** → brainstorming → writing-plans → TDD
+- **API/Agent 逻辑** → test-driven-development + verification-before-completion
+- **架构决策** → brainstorming（产出设计文档后再编码）
+
+## 禁止
+
+- 未读 skill 直接写代码
+- 未经验证声称「已完成」
+- 跳过 brainstorming 直接实现新模块
+
+`AGENTS.md` 与项目 docs 优先级高于 skill，冲突时以项目文档为准。

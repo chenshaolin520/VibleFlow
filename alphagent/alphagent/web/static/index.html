@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlphaAgent - 业务流程共创</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <h1>AlphaAgent</h1>
+        <p>通过自然语言对话，梳理并结构化你的业务流程</p>
+      </div>
+      <div class="header-actions">
+        <button id="validateBtn" class="btn-secondary" type="button">验证流程</button>
+        <button id="newChatBtn" class="btn-secondary" type="button">新对话</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel chat-panel">
+        <div id="messages" class="messages">
+          <div class="empty-state">
+            <p>你好，我是业务流程分析助手。</p>
+            <p>请描述你想梳理的业务流程，例如「费用报销审批」或「采购申请流程」。</p>
+          </div>
+        </div>
+        <form id="composerForm" class="composer">
+          <textarea id="messageInput" placeholder="描述你的业务流程..." rows="2"></textarea>
+          <button id="sendBtn" class="btn-primary" type="submit">发送</button>
+        </form>
+      </section>
+
+      <aside class="panel sidebar">
+        <div class="sidebar-section">
+          <h2>会话信息</h2>
+          <div class="meta-row"><span>对话 ID</span><strong id="conversationId">-</strong></div>
+          <div class="meta-row"><span>模型</span><strong id="modelName">加载中...</strong></div>
+          <div class="meta-row"><span>验证状态</span><span id="validationStatus" class="status-badge pending">待完善</span></div>
+        </div>
+
+        <div class="sidebar-section">
+          <h2>验证问题</h2>
+          <div id="errorList" class="error-list">
+            <div class="meta-row">开始对话后，这里会显示待补充的字段。</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h2>已收集数据</h2>
+          <pre id="dataPreview" class="json-preview">{}</pre>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

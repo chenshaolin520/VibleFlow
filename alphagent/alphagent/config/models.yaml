@@ -1,0 +1,27 @@
+default: deepseek/deepseek-v4-pro
+
+providers:
+  anthropic:
+    type: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    models:
+      - claude-3-5-sonnet-20241022
+      - claude-sonnet-4-20250514
+
+  deepseek:
+    type: openai_compatible
+    api_key_env: DEEPSEEK_API_KEY
+    base_url: https://api.deepseek.com/v1
+    models:
+      - deepseek-v4-pro
+      - deepseek-v4-flash
+      - deepseek-chat
+      - deepseek-reasoner
+
+  qwen:
+    type: openai_compatible
+    api_key_env: DASHSCOPE_API_KEY
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    models:
+      - qwen-plus
+      - qwen-max
