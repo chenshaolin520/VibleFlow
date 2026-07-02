@@ -245,7 +245,45 @@ button:disabled {
   color: var(--danger);
 }
 
-.error-list {
+.patch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.patch-form input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+
+.checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.checklist-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.checklist-item.done {
+  color: var(--success);
+}
+
+.checklist-item.pending {
+  color: var(--warning);
+}
+
   margin-top: 10px;
   display: flex;
   flex-direction: column;

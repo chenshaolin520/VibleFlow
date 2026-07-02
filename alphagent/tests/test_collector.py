@@ -69,3 +69,10 @@ class TestDataUpdater:
         data = {"process_structure": {"meta": {}}}
         result = updater.update(data, "process_structure.meta.owner", "finance")
         assert result["process_structure"]["meta"]["owner"] == "finance"
+
+    def test_update_delta_merges_dict(self):
+        updater = DataUpdater()
+        data = {"basic_info": {"workflow_name": "旧名称"}}
+        result = updater.update_delta(data, "basic_info", {"description": "新描述"})
+        assert result["basic_info"]["workflow_name"] == "旧名称"
+        assert result["basic_info"]["description"] == "新描述"

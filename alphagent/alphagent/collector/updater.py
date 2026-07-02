@@ -11,6 +11,7 @@ class DataUpdater:
         value: Any,
         source: str = "user",
     ) -> Dict[str, Any]:
+        del source
         path_parts = field_path.split(".")
 
         if len(path_parts) == 1:
@@ -81,4 +82,28 @@ class DataUpdater:
             else:
                 collected_data[section][field][subfield] = value
 
+        return collected_data
+
+    def update_delta(
+        self,
+        collected_data: Dict[str, Any],
+        field_path: str,
+        delta: Any,
+        source: str = "user",
+    ) -> Dict[str, Any]:
+        del source
+        if not isinstance(delta, dict):
+            return self.update(collected_data, field_path, delta)
+
+        path_parts = field_path.split(".")
+        target = collected_data
+
+        for part in path_parts[:-1]:
+            target = target.setdefault(part, {})
+
+        leaf = path_parts[-1]
+        if leaf not in target or not isinstance(target[leaf], dict):
+            target[leaf] = {}
+
+        target[leaf].update(delta)
         return collected_data

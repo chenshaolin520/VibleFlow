@@ -3,6 +3,9 @@ from typing import List, Optional
 from typing_extensions import Annotated
 import json
 
+from alphagent.collector.normalize import normalize_collected_data
+from alphagent.validator.cross_validation import validate_cross_file
+
 
 class ActivityInput(BaseModel):
     name: str = Field(description="参数名")
@@ -279,10 +282,13 @@ class ValidationGate:
         if not dry_run_result['valid']:
             all_errors.extend(dry_run_result['errors'])
         
+        blocking_errors = [e for e in all_errors if e.get('severity', 'error') != 'warning']
+        
         return {
-            'valid': len(all_errors) == 0,
+            'valid': len(blocking_errors) == 0,
             'errors': all_errors,
-            'error_count': len(all_errors),
+            'error_count': len(blocking_errors),
+            'warning_count': len(all_errors) - len(blocking_errors),
             'error_summary': self._summarize_errors(all_errors)
         }
     
@@ -295,7 +301,9 @@ class ValidationGate:
             'schema_error': 0,
             'unreachable_node': 0,
             'isolated_node': 0,
-            'potential_cycle': 0
+            'potential_cycle': 0,
+            'invalid_actor': 0,
+            'workflow_id_mismatch': 0,
         }
         
         for error in errors:
@@ -304,3 +312,17 @@ class ValidationGate:
                 summary[error_type] += 1
         
         return summary
+
+    def validate_collected_data(self, collected_data: dict) -> dict:
+        normalized = normalize_collected_data(collected_data)
+        process_result = self.validate(normalized.get("process_structure", {}))
+        cross_errors = validate_cross_file(normalized)
+        all_errors = process_result["errors"] + cross_errors
+        blocking_errors = [e for e in all_errors if e.get("severity", "error") != "warning"]
+        return {
+            "valid": len(blocking_errors) == 0,
+            "errors": all_errors,
+            "error_count": len(blocking_errors),
+            "warning_count": len(all_errors) - len(blocking_errors),
+            "error_summary": self._summarize_errors(all_errors),
+        }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AlphaAgent - 业务流程共创</title>
-  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/styles.css?v=2">
 </head>
 <body>
   <div class="app">
@@ -14,6 +14,7 @@
         <p>通过自然语言对话，梳理并结构化你的业务流程</p>
       </div>
       <div class="header-actions">
+        <button id="exportBtn" class="btn-secondary" type="button">导出知识包</button>
         <button id="validateBtn" class="btn-secondary" type="button">验证流程</button>
         <button id="newChatBtn" class="btn-secondary" type="button">新对话</button>
       </div>
@@ -38,7 +39,15 @@
           <h2>会话信息</h2>
           <div class="meta-row"><span>对话 ID</span><strong id="conversationId">-</strong></div>
           <div class="meta-row"><span>模型</span><strong id="modelName">加载中...</strong></div>
+          <div class="meta-row"><span>采集进度</span><strong id="completeStatus">0%</strong></div>
           <div class="meta-row"><span>验证状态</span><span id="validationStatus" class="status-badge pending">待完善</span></div>
+        </div>
+
+        <div class="sidebar-section">
+          <h2>完整性清单</h2>
+          <div id="checklistProgress" class="checklist-list">
+            <div class="meta-row">开始对话后显示 MVP 字段进度。</div>
+          </div>
         </div>
 
         <div class="sidebar-section">
@@ -49,6 +58,20 @@
         </div>
 
         <div class="sidebar-section">
+          <h2>流程图</h2>
+          <pre id="flowDiagram" class="json-preview">暂无流程结构</pre>
+        </div>
+
+        <div class="sidebar-section">
+          <h2>快速修正</h2>
+          <form id="patchForm" class="patch-form">
+            <input id="patchFieldPath" type="text" placeholder="basic_info.workflow_name" />
+            <input id="patchValue" type="text" placeholder="新值" />
+            <button class="btn-secondary" type="submit">保存修正</button>
+          </form>
+        </div>
+
+        <div class="sidebar-section">
           <h2>已收集数据</h2>
           <pre id="dataPreview" class="json-preview">{}</pre>
         </div>
@@ -56,6 +79,6 @@
     </main>
   </div>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=2"></script>
 </body>
 </html>

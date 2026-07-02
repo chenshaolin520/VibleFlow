@@ -56,7 +56,12 @@ VALID_PROCESS = {
 class TestToolDefinitions:
     def test_get_tool_definitions(self):
         tools = get_tool_definitions()
-        assert [tool.name for tool in tools] == ["write_field", "validate_all"]
+        assert [tool.name for tool in tools] == [
+            "write_field",
+            "update_field",
+            "validate_all",
+            "generate_document",
+        ]
 
 
 class TestToolExecutor:
@@ -121,6 +126,8 @@ class TestCollaborativeDialogueAgent:
     def test_default_collected_data_shape(self):
         data = default_collected_data()
         assert "basic_info" in data
+        assert "roles" in data
+        assert "tools" in data
         assert set(data["process_structure"]) == {
             "start_events",
             "end_events",
